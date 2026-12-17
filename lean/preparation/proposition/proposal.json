@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "on a surface",
+      "id": "surface",
+      "lean_fragment": "surface30 g (c i t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ vertices",
+      "id": "vertices",
+      "lean_fragment": "∀ v, surface30 g (p v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "genus $g$",
+      "id": "genus",
+      "lean_fragment": "∏ i : Fin g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most $n + 2g$ edges",
+      "id": "bound",
+      "lean_fragment": "m ≤ n + 2 * g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+  "reading": {
+    "en": {
+      "contribution": "A handle allows more additional edges than the conjectured two.",
+      "credit": "Cairns and Nikolayevsky proposed this in Conjecture 2. Hernández-Vélez, Kynčl and Salazar refuted it in Theorem 3. The Lean target retains the original assertion for disproof.",
+      "motivation": "Lemma 8 draws the fifth graph of the family on a torus. The ten path vertices and two further vertices give twelve vertices. The nine path edges and two sets of five spokes give nineteen edges, exceeding fourteen.",
+      "statement": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it.",
+      "title": "The refuted genus bound for thrackles"
+    },
+    "zh": {
+      "contribution": "增加一个柄时，边数超出顶点数的差值可以大于二。",
+      "credit": "Cairns 和 Nikolayevsky 提出猜想 2。Hernández-Vélez、Kynčl 和 Salazar 的定理 3 已将它否定。Lean 题面保留原命题，供形式化反驳。",
+      "motivation": "引理 8 将图族中的第五个图 画在环面上。十个路径顶点加上两个额外顶点，共十二个。路径有九条边，再加两组各五条辐条，共十九条，超过十四。",
+      "statement": "原猜想断言所有这类单交图都满足 $m\\le n+2g$。环面上的例子已将它否定。",
+      "title": "已有反例的曲面单交图亏格上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1779-CairnsNikolayevskyThrackleGenusBound",
+  "review_scope": {
+    "boundary_cases": "At genus zero the product is empty and the surface is a sphere. A counterexample at genus one refutes the universal claim without settling the planar case.",
+    "correspondence": {
+      "conclusion": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it.",
+      "correspondence": "Lemma 8 draws the graph G₅ on a torus. The ten path vertices and two further vertices give twelve vertices. The nine path edges and two sets of five spokes give nineteen edges, exceeding fourteen.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges on a closed connected orientable surface of genus $g$. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+      "reviewer": "site-review-2B326G34HxNhz6EfBd70O1cCfEozab036-RY8LRucek",
+      "scope": "The equation doubles a closed disk of radius 3g+2 with g disjoint open unit disks removed at (3i,0) for 1 ≤ i ≤ g. The radicand is negative precisely outside the outer disk or inside a hole. Each boundary factor has nonzero gradient there and all other factors are positive, so the sheets join smoothly. The double is connected and orientable with Euler characteristic 2−2g. Transfer the finite drawing by the classification of closed orientable surfaces. Use disjoint disks at crossings and vertices to draw transverse chords and distinct radial directions, then smooth along disjoint edge strips. Only the image of each unit interval must stay on the surface. The claim requires exactly one meeting per pair. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents. The continuation outside the interval may leave the surface. The cutoff therefore needs no projection onto the algebraic surface.",
+      "source_statement": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it."
+    },
+    "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces. A finite product defines the surface.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real triples on the displayed level surface.",
+    "nonvacuity": "For genus zero the equation gives a sphere of radius two. On each surface a small chart contains a triangle with three transverse endpoint meetings.",
+    "preparer": "site-publication-7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+    "reviewer": "site-review-2B326G34HxNhz6EfBd70O1cCfEozab036-RY8LRucek",
+    "source_sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
+    "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. Cairns",
+      "Y. Nikolayevsky"
+    ],
+    "locator": "Problem 30, Partial results, genus extension",
+    "path": "README.md",
+    "prior_credit": "Cairns and Nikolayevsky proposed this in Conjecture 2. Hernández-Vélez, Kynčl and Salazar refuted it in Theorem 3. The Lean target retains the original assertion for disproof.",
+    "revision": "7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+    "sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336"
+  },
+  "source_digest": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
+  "sources": {
+    "README.md": {
+      "sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nabbrev P30 := ℝ × ℝ × ℝ\n\ndef surface30 (g : ℕ) (p : P30) : Prop :=\n  p.2.2 ^ 2 = (((3 : ℝ) * g + 2) ^ 2 - p.1 ^ 2 - p.2.1 ^ 2) *\n    ∏ i : Fin g, ((p.1 - 3 * ((i.val : ℝ) + 1)) ^ 2 + p.2.1 ^ 2 - 1)\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (g n m : ℕ) (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c → (∀ v, surface30 g (p v)) →\n    (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) 1, surface30 g (c i t)) → m ≤ n + 2 * g",
+    "state": "preparing",
+    "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa"
+  },
+  "target_id": "proposition"
+}
