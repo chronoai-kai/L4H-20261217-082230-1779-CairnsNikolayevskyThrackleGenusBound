@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa",
-      "source": {
-        "revision": "7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
-        "path": "README.md",
-        "sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
-        "authors": [
-          "G. Cairns",
-          "Y. Nikolayevsky"
-        ],
-        "locator": "Problem 30, Partial results, genus extension",
-        "prior_credit": "Cairns and Nikolayevsky proposed this in Conjecture 2. Hernández-Vélez, Kynčl and Salazar refuted it in Theorem 3. The Lean target retains the original assertion for disproof."
-      },
       "reading": {
         "en": {
           "statement": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it.",
@@ -36,7 +23,44 @@
           "title": "已有反例的曲面单交图亏格上界猜想",
           "value": "增加一个柄时，边数超出顶点数的差值可以大于二。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At genus zero the product is empty and the surface is a sphere. A counterexample at genus one refutes the universal claim without settling the planar case.",
+        "correspondence": {
+          "conclusion": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it.",
+          "correspondence": "Lemma 8 draws the graph G₅ on a torus. The ten path vertices and two further vertices give twelve vertices. The nine path edges and two sets of five spokes give nineteen edges, exceeding fourteen.",
+          "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+          "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges on a closed connected orientable surface of genus $g$. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+          "reviewer": "site-review-2B326G34HxNhz6EfBd70O1cCfEozab036-RY8LRucek",
+          "scope": "The equation doubles a closed disk of radius 3g+2 with g disjoint open unit disks removed at (3i,0) for 1 ≤ i ≤ g. The radicand is negative precisely outside the outer disk or inside a hole. Each boundary factor has nonzero gradient there and all other factors are positive, so the sheets join smoothly. The double is connected and orientable with Euler characteristic 2−2g. Transfer the finite drawing by the classification of closed orientable surfaces. Use disjoint disks at crossings and vertices to draw transverse chords and distinct radial directions, then smooth along disjoint edge strips. Only the image of each unit interval must stay on the surface. The claim requires exactly one meeting per pair. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents. The continuation outside the interval may leave the surface. The cutoff therefore needs no projection onto the algebraic surface.",
+          "source_statement": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it."
+        },
+        "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces. A finite product defines the surface.",
+        "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real triples on the displayed level surface.",
+        "evidence": {
+          "audit_sha256": "b1b586543a2a8edf5827766d30046e3a8eb64e0e045a659801731fe1749d34ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7b939955b88acc72437cf59d1b832ced26e64f27e7cce89cf14cf9366cb5180"
+        },
+        "nonvacuity": "For genus zero the equation gives a sphere of radius two. On each surface a small chart contains a triangle with three transverse endpoint meetings.",
+        "preparer": "site-publication-7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+        "reviewer": "site-review-2B326G34HxNhz6EfBd70O1cCfEozab036-RY8LRucek",
+        "source_sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
+        "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa"
+      },
+      "source": {
+        "authors": [
+          "G. Cairns",
+          "Y. Nikolayevsky"
+        ],
+        "locator": "Problem 30, Partial results, genus extension",
+        "path": "README.md",
+        "prior_credit": "Cairns and Nikolayevsky proposed this in Conjecture 2. Hernández-Vélez, Kynčl and Salazar refuted it in Theorem 3. The Lean target retains the original assertion for disproof.",
+        "revision": "7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+        "sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336"
+      },
+      "state": "ready",
+      "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa"
     }
   }
 }
