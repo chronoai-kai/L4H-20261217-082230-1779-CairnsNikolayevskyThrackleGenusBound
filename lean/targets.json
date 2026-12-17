@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1779-CairnsNikolayevskyThrackleGenusBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "50ac4c2af8ca09169f17f67517563902a8df70c584c47800b6a4e45d8e330efa",
+      "source": {
+        "revision": "7c1fae46ac62e1baf1730a38d83a817ecd373fc2",
+        "path": "README.md",
+        "sha256": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
+        "authors": [
+          "G. Cairns",
+          "Y. Nikolayevsky"
+        ],
+        "locator": "Problem 30, Partial results, genus extension",
+        "prior_credit": "Cairns and Nikolayevsky proposed this in Conjecture 2. Hernández-Vélez, Kynčl and Salazar refuted it in Theorem 3. The Lean target retains the original assertion for disproof."
+      },
+      "reading": {
+        "en": {
+          "statement": "The original claim is that every such thrackle satisfies $m\\le n+2g$. A torus example refutes it.",
+          "title": "The refuted genus bound for thrackles",
+          "value": "A handle allows more additional edges than the conjectured two."
+        },
+        "zh": {
+          "statement": "原猜想断言所有这类单交图都满足 $m\\le n+2g$。环面上的例子已将它否定。",
+          "title": "已有反例的曲面单交图亏格上界猜想",
+          "value": "增加一个柄时，边数超出顶点数的差值可以大于二。"
+        }
+      }
+    }
+  }
 }
