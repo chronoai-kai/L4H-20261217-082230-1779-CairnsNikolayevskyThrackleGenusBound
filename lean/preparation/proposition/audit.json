@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "亏格零时乘积为空得到球面，亏格一时上界仅允许比顶点多两条边。",
+      "clause": "surface",
+      "conclusion": "保留原猜想的正向不等式以供反驳，右侧为顶点数加两倍亏格。",
+      "definitions": "由圆盘挖去若干互不相交的单位圆盘后沿边界粘合两份，得到对应亏格。 本条依据为 surface30 g (c i t)。",
+      "dependencies": "外圆半径三倍亏格加二，孔心间距三，孔半径一，各边界不交。",
+      "hypotheses": "顶点和整条参数弧都要在曲面方程上，仍要求唯一交点和切线不同。",
+      "nonvacuity": "环面上取五阶构造，十个路径顶点再加两个中心，九加十得到十九条边。",
+      "quantifiers": "亏格与顶点边数均遍历自然数，反驳全称命题只需一个曲面实例。",
+      "scope_and_credit": "原猜想与后来的反例分列，反例的关键是引理八的可绘制性和边数计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亏格零时乘积为空得到球面，亏格一时上界仅允许比顶点多两条边。",
+      "clause": "vertices",
+      "conclusion": "保留原猜想的正向不等式以供反驳，右侧为顶点数加两倍亏格。",
+      "definitions": "由圆盘挖去若干互不相交的单位圆盘后沿边界粘合两份，得到对应亏格。 本条依据为 ∀ v, surface30 g (p v)。",
+      "dependencies": "外圆半径三倍亏格加二，孔心间距三，孔半径一，各边界不交。",
+      "hypotheses": "顶点和整条参数弧都要在曲面方程上，仍要求唯一交点和切线不同。",
+      "nonvacuity": "环面上取五阶构造，十个路径顶点再加两个中心，九加十得到十九条边。",
+      "quantifiers": "亏格与顶点边数均遍历自然数，反驳全称命题只需一个曲面实例。",
+      "scope_and_credit": "原猜想与后来的反例分列，反例的关键是引理八的可绘制性和边数计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亏格零时乘积为空得到球面，亏格一时上界仅允许比顶点多两条边。",
+      "clause": "genus",
+      "conclusion": "保留原猜想的正向不等式以供反驳，右侧为顶点数加两倍亏格。",
+      "definitions": "由圆盘挖去若干互不相交的单位圆盘后沿边界粘合两份，得到对应亏格。 本条依据为 ∏ i : Fin g。",
+      "dependencies": "外圆半径三倍亏格加二，孔心间距三，孔半径一，各边界不交。",
+      "hypotheses": "顶点和整条参数弧都要在曲面方程上，仍要求唯一交点和切线不同。",
+      "nonvacuity": "环面上取五阶构造，十个路径顶点再加两个中心，九加十得到十九条边。",
+      "quantifiers": "亏格与顶点边数均遍历自然数，反驳全称命题只需一个曲面实例。",
+      "scope_and_credit": "原猜想与后来的反例分列，反例的关键是引理八的可绘制性和边数计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亏格零时乘积为空得到球面，亏格一时上界仅允许比顶点多两条边。",
+      "clause": "bound",
+      "conclusion": "保留原猜想的正向不等式以供反驳，右侧为顶点数加两倍亏格。",
+      "definitions": "由圆盘挖去若干互不相交的单位圆盘后沿边界粘合两份，得到对应亏格。 本条依据为 m ≤ n + 2 * g。",
+      "dependencies": "外圆半径三倍亏格加二，孔心间距三，孔半径一，各边界不交。",
+      "hypotheses": "顶点和整条参数弧都要在曲面方程上，仍要求唯一交点和切线不同。",
+      "nonvacuity": "环面上取五阶构造，十个路径顶点再加两个中心，九加十得到十九条边。",
+      "quantifiers": "亏格与顶点边数均遍历自然数，反驳全称命题只需一个曲面实例。",
+      "scope_and_credit": "原猜想与后来的反例分列，反例的关键是引理八的可绘制性和边数计算。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7b939955b88acc72437cf59d1b832ced26e64f27e7cce89cf14cf9366cb5180",
+  "repository": "lean4human/L4H-20261217-082230-1779-CairnsNikolayevskyThrackleGenusBound",
+  "reviewer_operation": "site-review-2B326G34HxNhz6EfBd70O1cCfEozab036-RY8LRucek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "亏格与顶点边数均遍历自然数，反驳全称命题只需一个曲面实例。由圆盘挖去若干互不相交的单位圆盘后沿边界粘合两份，得到对应亏格。顶点和整条参数弧都要在曲面方程上，仍要求唯一交点和切线不同。保留原猜想的正向不等式以供反驳，右侧为顶点数加两倍亏格。亏格零时乘积为空得到球面，亏格一时上界仅允许比顶点多两条边。环面上取五阶构造，十个路径顶点再加两个中心，九加十得到十九条边。外圆半径三倍亏格加二，孔心间距三，孔半径一，各边界不交。原猜想与后来的反例分列，反例的关键是引理八的可绘制性和边数计算。引理八允许在环面绘制第五个图，十二点十九边超过十四边。曲面方程以三为孔心间距，单位孔不交，外圆包住全部孔，双层沿圆周粘合。",
+  "source_digest": "bea65a6e7467ea0020f3b5f50d103e2a46be62b6f2090e58cef323e22bad0336",
+  "target_id": "proposition"
+}
