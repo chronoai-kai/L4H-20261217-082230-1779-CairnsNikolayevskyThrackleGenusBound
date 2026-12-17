@@ -534,7 +534,7 @@ theorem excludeA1A2Shift130 (x y : ℝ) (hleft : 0 ≤ x) (hright : x ≤ 1)
   have resultant : (-77 / 40 : ℝ) * x^2 + (14 / 5 : ℝ) * x^1 = 0 := by
     linear_combination (-7 / 4 : ℝ) * hx - (0 : ℝ) * hy
   rw [other] at hy0 hy1
-  try rw [other] at resultant
+
   have root : (-77 / 40 : ℝ) * x^2 + (14 / 5 : ℝ) * x = 0 := by linear_combination resultant
   have rangeLow := hy0
   have rangeHigh := hy1
@@ -724,7 +724,7 @@ theorem excludeA2B2Shift130 (x y : ℝ) (hleft : 0 ≤ x) (hright : x ≤ 1)
   have resultant : (147 / 64 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
     linear_combination (7 / 8 : ℝ) * hx - (21 / 16 : ℝ) * hy
   rw [other] at hy0 hy1
-  try rw [other] at resultant
+
   have root : (147 / 64 : ℝ) * x + (21 / 64 : ℝ) = 0 := by linear_combination resultant
   have rangeLow := hy0
   have rangeHigh := hy1
@@ -770,7 +770,7 @@ theorem excludeA3B2Shift130 (x y : ℝ) (hleft : 0 ≤ x) (hright : x ≤ 1)
   have resultant : (-623 / 320 : ℝ) * x^2 + (119 / 160 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
     linear_combination (7 / 8 : ℝ) * hx - (21 / 16 : ℝ) * hy
   rw [other] at hy0 hy1
-  try rw [other] at resultant
+
   have root : (-623 / 320 : ℝ) * x^2 + (119 / 160 : ℝ) * x + (21 / 64 : ℝ) = 0 := by linear_combination resultant
   have rangeLow := hy0
   have rangeHigh := hy1
@@ -890,7 +890,7 @@ theorem crossingA1A2Equations30 :
     have other : y = (-3 / 7 : ℝ) * x^2 + (-2 / 7 : ℝ) * x := by linear_combination (4 / 7 : ℝ) * hy
     have resultant : (-77 / 40 : ℝ) * x^2 + (14 / 5 : ℝ) * x^1 = 0 := by
       linear_combination (-7 / 4 : ℝ) * hx - (0 : ℝ) * hy
-    try rw [other] at resultant
+
     have productZero : ((1 : ℝ) * x) * ((-77 / 40 : ℝ) * x + (14 / 5 : ℝ)) = 0 := by
       linear_combination resultant
     have restNonzero : (-77 / 40 : ℝ) * x + (14 / 5 : ℝ) ≠ 0 := by
@@ -911,7 +911,7 @@ theorem crossingA1A2Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA1A3Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -954,7 +954,7 @@ theorem crossingA1A3Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA1B1Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -997,7 +997,7 @@ theorem crossingA1B1Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA1B2Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1051,7 +1051,7 @@ theorem crossingA1B2Equations30 :
     have other : y = (88 / 105 : ℝ) * x^2 + (-128 / 105 : ℝ) * x + (1 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hx
     have resultant : (-7 / 320 : ℝ) * x^2 + (-329 / 160 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hx - (21 / 16 : ℝ) * hy
-    try rw [other] at resultant
+
     have productZero : ((1 : ℝ) * x^2 + (94 : ℝ) * x + (-15 : ℝ)) * ((-7 / 320 : ℝ)) = 0 := by
       linear_combination resultant
     have restNonzero : (-7 / 320 : ℝ) ≠ 0 := by
@@ -1072,7 +1072,7 @@ theorem crossingA1B2Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA1B3Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1154,7 +1154,7 @@ theorem crossingA1B3Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA2A3Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1197,7 +1197,7 @@ theorem crossingA2A3Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA2B1Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1272,7 +1272,7 @@ theorem crossingA2B1Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA2B2Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1294,7 +1294,7 @@ theorem crossingA2B2Equations30 :
     have other : y = (1 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hx
     have resultant : (147 / 64 : ℝ) * x^1 + (-147 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hx - (21 / 16 : ℝ) * hy
-    try rw [other] at resultant
+
     have productZero : ((1 : ℝ) * x + (-1 : ℝ)) * ((147 / 64 : ℝ)) = 0 := by
       linear_combination resultant
     have restNonzero : (147 / 64 : ℝ) ≠ 0 := by
@@ -1308,7 +1308,7 @@ theorem crossingA2B2Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other]
 
 theorem crossingA2B3Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1381,7 +1381,7 @@ theorem crossingA2B3Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA3B1Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1463,7 +1463,7 @@ theorem crossingA3B1Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA3B2Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1517,7 +1517,7 @@ theorem crossingA3B2Equations30 :
     have other : y = (-88 / 105 : ℝ) * x^2 + (128 / 105 : ℝ) * x + (-1 / 7 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hx
     have resultant : (-623 / 320 : ℝ) * x^2 + (119 / 160 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hx - (21 / 16 : ℝ) * hy
-    try rw [other] at resultant
+
     have productZero : ((89 : ℝ) * x^2 + (-34 : ℝ) * x + (-15 : ℝ)) * ((-7 / 320 : ℝ)) = 0 := by
       linear_combination resultant
     have restNonzero : (-7 / 320 : ℝ) ≠ 0 := by
@@ -1538,7 +1538,7 @@ theorem crossingA3B2Equations30 :
     have eq : x=u := sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right otherNonzero)
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 theorem crossingA3B3Equations30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -1581,7 +1581,7 @@ theorem crossingA3B3Equations30 :
     have eq : x=u := by linarith only [xroot,huRoot]
     apply Prod.ext eq
     dsimp only
-    rw [other] <;> try rw [eq]
+    rw [other] ; try rw [eq]
 
 private theorem quadraticBox30 {a b c lo hi t : ℝ}
     (ha : lo≤a ∧ a≤hi) (hb : lo≤b ∧ b≤hi) (hc : lo≤c ∧ c≤hi)
@@ -1613,15 +1613,15 @@ theorem arcA1Coordinates30 (t : ℝ) : flatArc30 0 0 t = ((11 / 10 : ℝ) * t^2 
 theorem arcA1Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-4 / 5 : ℝ) ≤ (flatArc30 0 0 t).1 ∧ (flatArc30 0 0 t).1 ≤ (0 : ℝ)) ∧
     ((-1 / 4 : ℝ) ≤ (flatArc30 0 0 t).2 ∧ (flatArc30 0 0 t).2 ≤ (1 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcA2Coordinates30 (t : ℝ) : flatArc30 0 1 t = ((0 : ℝ), (-7 / 4 : ℝ) * t + (-1 / 4 : ℝ)) := by
-  apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
+  apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] ; ring
 
 theorem arcA2Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((0 : ℝ) ≤ (flatArc30 0 1 t).1 ∧ (flatArc30 0 1 t).1 ≤ (0 : ℝ)) ∧
     ((-2 : ℝ) ≤ (flatArc30 0 1 t).2 ∧ (flatArc30 0 1 t).2 ≤ (-1 / 4 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcA3Coordinates30 (t : ℝ) : flatArc30 0 2 t = ((-11 / 10 : ℝ) * t^2 + (8 / 5 : ℝ) * t, (3 / 4 : ℝ) * t^2 + (1 / 2 : ℝ) * t + (-1 / 4 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1629,7 +1629,7 @@ theorem arcA3Coordinates30 (t : ℝ) : flatArc30 0 2 t = ((-11 / 10 : ℝ) * t^2
 theorem arcA3Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((0 : ℝ) ≤ (flatArc30 0 2 t).1 ∧ (flatArc30 0 2 t).1 ≤ (4 / 5 : ℝ)) ∧
     ((-1 / 4 : ℝ) ≤ (flatArc30 0 2 t).2 ∧ (flatArc30 0 2 t).2 ≤ (1 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcB1Coordinates30 (t : ℝ) : flatArc30 1 0 t = ((-89 / 80 : ℝ) * t^2 + (17 / 40 : ℝ) * t + (3 / 16 : ℝ), (29 / 40 : ℝ) * t^2 + (-37 / 20 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1637,7 +1637,7 @@ theorem arcB1Coordinates30 (t : ℝ) : flatArc30 1 0 t = ((-89 / 80 : ℝ) * t^2
 theorem arcB1Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-1 / 2 : ℝ) ≤ (flatArc30 1 0 t).1 ∧ (flatArc30 1 0 t).1 ≤ (2 / 5 : ℝ)) ∧
     ((-1 : ℝ) ≤ (flatArc30 1 0 t).2 ∧ (flatArc30 1 0 t).2 ≤ (1 / 8 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcB2Coordinates30 (t : ℝ) : flatArc30 1 1 t = ((21 / 16 : ℝ) * t + (3 / 16 : ℝ), (7 / 8 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1645,7 +1645,7 @@ theorem arcB2Coordinates30 (t : ℝ) : flatArc30 1 1 t = ((21 / 16 : ℝ) * t + 
 theorem arcB2Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((3 / 16 : ℝ) ≤ (flatArc30 1 1 t).1 ∧ (flatArc30 1 1 t).1 ≤ (3 / 2 : ℝ)) ∧
     ((1 / 8 : ℝ) ≤ (flatArc30 1 1 t).2 ∧ (flatArc30 1 1 t).2 ≤ (1 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcB3Coordinates30 (t : ℝ) : flatArc30 1 2 t = ((-1 / 80 : ℝ) * t^2 + (-47 / 40 : ℝ) * t + (3 / 16 : ℝ), (-59 / 40 : ℝ) * t^2 + (27 / 20 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1653,7 +1653,7 @@ theorem arcB3Coordinates30 (t : ℝ) : flatArc30 1 2 t = ((-1 / 80 : ℝ) * t^2 
 theorem arcB3Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-1 : ℝ) ≤ (flatArc30 1 2 t).1 ∧ (flatArc30 1 2 t).1 ≤ (3 / 16 : ℝ)) ∧
     ((0 : ℝ) ≤ (flatArc30 1 2 t).2 ∧ (flatArc30 1 2 t).2 ≤ (4 / 5 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcC1Coordinates30 (t : ℝ) : flatArc30 2 0 t = ((1 / 80 : ℝ) * t^2 + (47 / 40 : ℝ) * t + (-3 / 16 : ℝ), (-59 / 40 : ℝ) * t^2 + (27 / 20 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1661,7 +1661,7 @@ theorem arcC1Coordinates30 (t : ℝ) : flatArc30 2 0 t = ((1 / 80 : ℝ) * t^2 +
 theorem arcC1Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-3 / 16 : ℝ) ≤ (flatArc30 2 0 t).1 ∧ (flatArc30 2 0 t).1 ≤ (1 : ℝ)) ∧
     ((0 : ℝ) ≤ (flatArc30 2 0 t).2 ∧ (flatArc30 2 0 t).2 ≤ (4 / 5 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcC2Coordinates30 (t : ℝ) : flatArc30 2 1 t = ((-21 / 16 : ℝ) * t + (-3 / 16 : ℝ), (7 / 8 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1669,7 +1669,7 @@ theorem arcC2Coordinates30 (t : ℝ) : flatArc30 2 1 t = ((-21 / 16 : ℝ) * t +
 theorem arcC2Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-3 / 2 : ℝ) ≤ (flatArc30 2 1 t).1 ∧ (flatArc30 2 1 t).1 ≤ (-3 / 16 : ℝ)) ∧
     ((1 / 8 : ℝ) ≤ (flatArc30 2 1 t).2 ∧ (flatArc30 2 1 t).2 ≤ (1 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem arcC3Coordinates30 (t : ℝ) : flatArc30 2 2 t = ((89 / 80 : ℝ) * t^2 + (-17 / 40 : ℝ) * t + (-3 / 16 : ℝ), (29 / 40 : ℝ) * t^2 + (-37 / 20 : ℝ) * t + (1 / 8 : ℝ)) := by
   apply Prod.ext <;> norm_num [flatArc30,controls30,curve30,rotate30,Prod.smul_fst,Prod.smul_snd] <;> ring
@@ -1677,7 +1677,7 @@ theorem arcC3Coordinates30 (t : ℝ) : flatArc30 2 2 t = ((89 / 80 : ℝ) * t^2 
 theorem arcC3Box30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ((-2 / 5 : ℝ) ≤ (flatArc30 2 2 t).1 ∧ (flatArc30 2 2 t).1 ≤ (1 / 2 : ℝ)) ∧
     ((-1 : ℝ) ≤ (flatArc30 2 2 t).2 ∧ (flatArc30 2 2 t).2 ≤ (1 / 8 : ℝ)) := by
-  apply curveBox30 <;> norm_num [controls30, rotate30] <;> assumption
+  apply curveBox30 <;> norm_num [controls30, rotate30] ; assumption
 
 theorem crossingA1A2Geometry30 :
     ∃! w : ℝ × ℝ, w.1 ∈ Set.Icc (0:ℝ) 1 ∧ w.2 ∈ Set.Icc (0:ℝ) 1 ∧
@@ -2385,7 +2385,7 @@ theorem quadraticDeriv30 (a b c t : ℝ) :
     HasDerivAt (fun u => a*u^2+b*u+c) (2*a*t+b) t := by
   have h := hasDerivAt_id t
   have h1 := (((h.pow 2).const_mul a).add ((hasDerivAt_id t).const_mul b)).add_const c
-  convert h1 using 1 <;> simp [pow_one,id] <;> ring
+  convert h1 using 1 <;> simp [pow_one,id] ; ring
 
 theorem quadraticPairDeriv30 (a b c d e f t : ℝ) :
     deriv (fun u => (a*u^2+b*u+c,d*u^2+e*u+f)) t = (2*a*t+b,2*d*t+e) :=
@@ -2480,12 +2480,12 @@ theorem tangentsA1A230 {x y : ℝ} (hx : x ∈ Set.Icc (0:ℝ) 1) (hy : y ∈ Se
     have other : y = (-3 / 7 : ℝ) * x^2 + (-2 / 7 : ℝ) * x := by linear_combination (4 / 7 : ℝ) * hyEq
     have hpoly : (-77 / 40 : ℝ) * x^2 + (14 / 5 : ℝ) * x^1 = 0 := by
       linear_combination (-7 / 4 : ℝ) * hxEq - (0 : ℝ) * hyEq
-    try rw [other] at hpoly
+
     have htang : (-77 / 20 : ℝ) * x^1 + (14 / 5 : ℝ) = 0 := by
       rw [arcA1Derivative30,arcA2Derivative30] at hzero
       simp only [wedge30] at hzero
       linear_combination hzero
-    try rw [other] at htang
+
     have impossible : (1:ℝ)=0 := by
       linear_combination ((55 / 56 : ℝ)) * hpoly + ((-55 / 112 : ℝ) * x + (5 / 14 : ℝ)) * htang
     norm_num at impossible
@@ -2633,12 +2633,12 @@ theorem tangentsA1B230 {x y : ℝ} (hx : x ∈ Set.Icc (0:ℝ) 1) (hy : y ∈ Se
     have other : y = (88 / 105 : ℝ) * x^2 + (-128 / 105 : ℝ) * x + (1 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hxEq
     have hpoly : (-7 / 320 : ℝ) * x^2 + (-329 / 160 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hxEq - (21 / 16 : ℝ) * hyEq
-    try rw [other] at hpoly
+
     have htang : (-7 / 160 : ℝ) * x^1 + (-329 / 160 : ℝ) = 0 := by
       rw [arcA1Derivative30,arcB2Derivative30] at hzero
       simp only [wedge30] at hzero
       linear_combination hzero
-    try rw [other] at htang
+
     have impossible : (1:ℝ)=0 := by
       linear_combination ((20 / 973 : ℝ)) * hpoly + ((-10 / 973 : ℝ) * x + (-470 / 973 : ℝ)) * htang
     norm_num at impossible
@@ -2827,12 +2827,12 @@ theorem tangentsA2B230 {x y : ℝ} (hx : x ∈ Set.Icc (0:ℝ) 1) (hy : y ∈ Se
     have other : y = (1 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hxEq
     have hpoly : (147 / 64 : ℝ) * x^1 + (-147 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hxEq - (21 / 16 : ℝ) * hyEq
-    try rw [other] at hpoly
+
     have htang : (147 / 64 : ℝ) = 0 := by
       rw [arcA2Derivative30,arcB2Derivative30] at hzero
       simp only [wedge30] at hzero
       linear_combination hzero
-    try rw [other] at htang
+
     have impossible : (1:ℝ)=0 := by
       linear_combination ((0 : ℝ)) * hpoly + ((64 / 147 : ℝ)) * htang
     norm_num at impossible
@@ -2974,12 +2974,12 @@ theorem tangentsA3B230 {x y : ℝ} (hx : x ∈ Set.Icc (0:ℝ) 1) (hy : y ∈ Se
     have other : y = (-88 / 105 : ℝ) * x^2 + (128 / 105 : ℝ) * x + (-1 / 7 : ℝ) := by linear_combination (-16 / 21 : ℝ) * hxEq
     have hpoly : (-623 / 320 : ℝ) * x^2 + (119 / 160 : ℝ) * x^1 + (21 / 64 : ℝ) = 0 := by
       linear_combination (7 / 8 : ℝ) * hxEq - (21 / 16 : ℝ) * hyEq
-    try rw [other] at hpoly
+
     have htang : (-623 / 160 : ℝ) * x^1 + (119 / 160 : ℝ) = 0 := by
       rw [arcA3Derivative30,arcB2Derivative30] at hzero
       simp only [wedge30] at hzero
       linear_combination hzero
-    try rw [other] at htang
+
     have impossible : (1:ℝ)=0 := by
       linear_combination ((3560 / 1421 : ℝ)) * hpoly + ((-1780 / 1421 : ℝ) * x + (340 / 1421 : ℝ)) * htang
     norm_num at impossible
@@ -3084,8 +3084,8 @@ theorem arcA1Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((-3 / 7 : ℝ)) * X + ((22 / 35 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3140,8 +3140,8 @@ theorem arcA1Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-44800 / 19797 : ℝ) * x + (-132080 / 59391 : ℝ)) * X + ((197120 / 59391 : ℝ) * x + (-224416 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3172,8 +3172,8 @@ theorem arcA1Avoids330 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x + (1 / 2 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-5 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x + (1 / 2 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-5 / 4 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((-3 / 7 : ℝ)) * X + ((22 / 35 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3204,8 +3204,8 @@ theorem arcA1Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-1 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (11 / 10 : ℝ) * x^2 + (-8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-1 / 4 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-700 / 333 : ℝ) * x + (-1730 / 999 : ℝ)) * X + ((3080 / 999 : ℝ) * x + (-4 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3260,8 +3260,8 @@ theorem arcA2Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (0 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-7 / 4 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (0 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-7 / 4 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((0 : ℝ)) * X + ((-4 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3364,8 +3364,8 @@ theorem arcA2Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (0 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-7 / 4 : ℝ) * x + (7 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (0 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-7 / 4 : ℝ) * x + (7 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((0 : ℝ)) * X + ((-4 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3420,8 +3420,8 @@ theorem arcA3Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((3 / 7 : ℝ)) * X + ((22 / 35 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3452,8 +3452,8 @@ theorem arcA3Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((44800 / 19797 : ℝ) * x + (132080 / 59391 : ℝ)) * X + ((197120 / 59391 : ℝ) * x + (-224416 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3532,8 +3532,8 @@ theorem arcA3Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-1 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-1 / 4 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((700 / 333 : ℝ) * x + (1730 / 999 : ℝ)) * X + ((3080 / 999 : ℝ) * x + (-4 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3564,8 +3564,8 @@ theorem arcA3Avoids530 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcA3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x + (-1 / 2 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-5 / 4 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-11 / 10 : ℝ) * x^2 + (8 / 5 : ℝ) * x + (-1 / 2 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (3 / 4 : ℝ) * x^2 + (1 / 2 : ℝ) * x + (-5 / 4 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((3 / 7 : ℝ)) * X + ((22 / 35 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3596,8 +3596,8 @@ theorem arcB1Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-129920 / 59391 : ℝ) * x + (290456 / 59391 : ℝ)) * X + ((-199360 / 59391 : ℝ) * x + (13148 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3628,8 +3628,8 @@ theorem arcB1Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((-29 / 70 : ℝ)) * X + ((-89 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3660,8 +3660,8 @@ theorem arcB1Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-129920 / 116751 : ℝ) * x + (8 / 3 : ℝ)) * X + ((-199360 / 116751 : ℝ) * x + (45188 / 116751 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3692,8 +3692,8 @@ theorem arcB1Avoids330 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (11 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (9 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (11 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (9 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((-29 / 70 : ℝ)) * X + ((-89 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3724,8 +3724,8 @@ theorem arcB1Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-89 / 80 : ℝ) * x^2 + (17 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-2030 / 999 : ℝ) * x + (4861 / 999 : ℝ)) * X + ((-3115 / 999 : ℝ) * x + (467 / 666 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3780,8 +3780,8 @@ theorem arcB2Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (21 / 16 : ℝ) * x + (-21 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-5 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (21 / 16 : ℝ) * x + (-21 / 16 : ℝ) = 0 := by simp only [Int.cast_one] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-5 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-8 / 3 : ℝ)) * X + ((4 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3812,8 +3812,8 @@ theorem arcB2Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (21 / 16 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (21 / 16 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((0 : ℝ)) * X + ((8 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3892,8 +3892,8 @@ theorem arcB2Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (21 / 16 : ℝ) * x + (-21 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (21 / 16 : ℝ) * x + (-21 / 16 : ℝ) = 0 := by simp only [Int.cast_one] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((0 : ℝ)) * X + ((8 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3924,8 +3924,8 @@ theorem arcB2Avoids530 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (21 / 16 : ℝ) * x + (-5 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (21 / 16 : ℝ) * x + (-5 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((1 : ℝ)) * X + ((-3 / 2 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -3980,8 +3980,8 @@ theorem arcB3Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((-59 / 70 : ℝ)) * X + ((1 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4012,8 +4012,8 @@ theorem arcB3Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-264320 / 59391 : ℝ) * x + (8 / 3 : ℝ)) * X + ((2240 / 59391 : ℝ) * x + (211268 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4068,8 +4068,8 @@ theorem arcB3Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-4130 / 999 : ℝ) * x + (3131 / 999 : ℝ)) * X + ((35 / 999 : ℝ) * x + (2197 / 666 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4100,8 +4100,8 @@ theorem arcB3Avoids530 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcB3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (19 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-1 / 80 : ℝ) * x^2 + (-47 / 40 : ℝ) * x + (19 / 16 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((-59 / 70 : ℝ)) * X + ((1 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4156,8 +4156,8 @@ theorem arcC1Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((264320 / 59391 : ℝ) * x + (-8 / 3 : ℝ)) * X + ((2240 / 59391 : ℝ) * x + (211268 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4188,8 +4188,8 @@ theorem arcC1Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((59 / 70 : ℝ)) * X + ((1 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4220,8 +4220,8 @@ theorem arcC1Avoids330 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-19 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-19 / 16 : ℝ) = 0 := by simp only [Int.cast_one] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((59 / 70 : ℝ)) * X + ((1 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4252,8 +4252,8 @@ theorem arcC1Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC1Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (1 / 80 : ℝ) * x^2 + (47 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (-59 / 40 : ℝ) * x^2 + (27 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((4130 / 999 : ℝ) * x + (-3131 / 999 : ℝ)) * X + ((35 / 999 : ℝ) * x + (2197 / 666 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4308,8 +4308,8 @@ theorem arcC2Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-21 / 16 : ℝ) * x + (21 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-5 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-21 / 16 : ℝ) * x + (21 / 16 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-5 / 8 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((8 / 3 : ℝ)) * X + ((4 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4364,8 +4364,8 @@ theorem arcC2Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-21 / 16 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-21 / 16 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((0 : ℝ)) * X + ((8 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4396,8 +4396,8 @@ theorem arcC2Avoids330 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-21 / 16 : ℝ) * x + (5 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-21 / 16 : ℝ) * x + (5 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((-1 : ℝ)) * X + ((-3 / 2 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4428,8 +4428,8 @@ theorem arcC2Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC2Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (-21 / 16 : ℝ) * x + (21 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (-21 / 16 : ℝ) * x + (21 / 16 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ex; linear_combination ex
+    have Y : (7 / 8 : ℝ) * x + (-7 / 8 : ℝ) = 0 := by simp only [Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((0 : ℝ)) * X + ((8 / 7 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4484,8 +4484,8 @@ theorem arcC3Avoids030 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((129920 / 59391 : ℝ) * x + (-290456 / 59391 : ℝ)) * X + ((-199360 / 59391 : ℝ) * x + (13148 / 59391 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4516,8 +4516,8 @@ theorem arcC3Avoids130 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((129920 / 116751 : ℝ) * x + (-8 / 3 : ℝ)) * X + ((-199360 / 116751 : ℝ) * x + (45188 / 116751 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4548,8 +4548,8 @@ theorem arcC3Avoids230 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x = 0 := by
       linear_combination ((29 / 70 : ℝ)) * X + ((-89 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4604,8 +4604,8 @@ theorem arcC3Avoids430 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-3 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (1 / 8 : ℝ) = 0 := by simp only [Int.cast_zero] at ey; linear_combination ey
     have impossible : (1 : ℝ) = 0 := by
       linear_combination ((2030 / 999 : ℝ) * x + (-4861 / 999 : ℝ)) * X + ((-3115 / 999 : ℝ) * x + (467 / 666 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4636,8 +4636,8 @@ theorem arcC3Avoids530 {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
     interval_cases i <;> interval_cases j <;> norm_num at *
   rw [arcC3Coordinates30] at ex ey
   rcases fixed with ⟨rfl,rfl⟩
-  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-11 / 16 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ex; linear_combination ex
-    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (9 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg,Int.cast_ofNat] at ey; linear_combination ey
+  · have X : (89 / 80 : ℝ) * x^2 + (-17 / 40 : ℝ) * x + (-11 / 16 : ℝ) = 0 := by simp only [Int.cast_zero] at ex; linear_combination ex
+    have Y : (29 / 40 : ℝ) * x^2 + (-37 / 20 : ℝ) * x + (9 / 8 : ℝ) = 0 := by simp only [Int.cast_zero,Int.cast_one,Int.cast_neg] at ey; linear_combination ey
     have impossible : (1 : ℝ) * x + (-1 : ℝ) = 0 := by
       linear_combination ((29 / 70 : ℝ)) * X + ((-89 / 140 : ℝ)) * Y
     linarith only [impossible,hx.1,hx.2]
@@ -4844,12 +4844,12 @@ theorem arcA1Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 0 0 t)) (Set.
     linarith only [zero,hx.1,hx.2,hy.1,hy.2]
   exact sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right factorNe)
 
-theorem arcA2RegularFlat30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 0 1) t ≠ 0 := by
+theorem arcA2RegularFlat30 {t : ℝ} (_ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 0 1) t ≠ 0 := by
   intro zero
   have h := congrArg Prod.snd zero
   rw [arcA2Derivative30] at h
   change (-7 / 4 : ℝ) = 0 at h
-  linarith only [h,ht.1,ht.2]
+  norm_num at h
 
 theorem arcA2Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 0 1 t)) (Set.Icc (0:ℝ) 1) := by
   intro x hx y hy meet
@@ -4952,12 +4952,12 @@ theorem arcB1Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 1 0 t)) (Set.
     linarith only [zero,hx.1,hx.2,hy.1,hy.2]
   exact sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right factorNe)
 
-theorem arcB2RegularFlat30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 1 1) t ≠ 0 := by
+theorem arcB2RegularFlat30 {t : ℝ} (_ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 1 1) t ≠ 0 := by
   intro zero
   have h := congrArg Prod.fst zero
   rw [arcB2Derivative30] at h
   change (21 / 16 : ℝ) = 0 at h
-  linarith only [h,ht.1,ht.2]
+  norm_num at h
 
 theorem arcB2Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 1 1 t)) (Set.Icc (0:ℝ) 1) := by
   intro x hx y hy meet
@@ -5060,12 +5060,12 @@ theorem arcC1Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 2 0 t)) (Set.
     linarith only [zero,hx.1,hx.2,hy.1,hy.2]
   exact sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right factorNe)
 
-theorem arcC2RegularFlat30 {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 2 1) t ≠ 0 := by
+theorem arcC2RegularFlat30 {t : ℝ} (_ht : t ∈ Set.Icc (0:ℝ) 1) : deriv (flatArc30 2 1) t ≠ 0 := by
   intro zero
   have h := congrArg Prod.fst zero
   rw [arcC2Derivative30] at h
   change (-21 / 16 : ℝ) = 0 at h
-  linarith only [h,ht.1,ht.2]
+  norm_num at h
 
 theorem arcC2Simple30 : Set.InjOn (fun t => embedFlat30 (flatArc30 2 1 t)) (Set.Icc (0:ℝ) 1) := by
   intro x hx y hy meet
